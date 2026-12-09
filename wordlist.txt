@@ -1,0 +1,58 @@
+
+# General
+about
+contact
+home
+index
+login
+logout
+register
+search
+help
+support
+faq
+terms
+privacy
+
+# Common website sections
+blog
+news
+articles
+products
+services
+categories
+portfolio
+gallery
+team
+careers
+pricing
+
+# Public resources
+robots.txt
+sitemap.xml
+favicon.ico
+manifest.json
+
+# Static resources
+assets
+images
+css
+js
+fonts
+media
+
+# Example application pages
+dashboard
+profile
+settings
+account
+notifications
+documentation
+status
+health
+
+# Example API routes
+api
+api/docs
+api/status
+api/health
