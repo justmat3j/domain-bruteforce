@@ -3,31 +3,45 @@ name: Build PathFinder
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: windows-latest
+    name: Build Windows EXE on Linux
+    runs-on: ubuntu-latest
+
+    # Important: initialize Git using SHA-256
+    env:
+      GIT_DEFAULT_HASH: sha256
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
 
-      - name: Build PathFinder
-        run: cargo build --release
+      - name: Install Windows cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64
 
-      - name: Run tests
+      - name: Run Linux tests
         run: cargo test --release
 
-      - name: Upload executable
+      - name: Build Windows executable
+        run: cargo build --release --target x86_64-pc-windows-gnu
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
+
+      - name: Upload Windows executable
         uses: actions/upload-artifact@v4
         with:
-          name: PathFinder-Windows
-          path: target/release/pathfinder.exe
+          name: PathFinder-Windows-x64
+          path: target/x86_64-pc-windows-gnu/release/pathfinder.exe
