@@ -40,10 +40,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let host = base.host_str().unwrap_or("");
 
-    if !matches!(host, "localhost" | "127.0.0.1" | "[::1]" | "::1") {
-        eprintln!("Error: This demonstration only supports localhost.");
-        return Ok(());
-    }
+//    if !matches!(host, "localhost" | "127.0.0.1" | "[::1]" | "::1") {
+//        eprintln!("Error: This demonstration only supports localhost.");
+//        return Ok(());
+//    }
 
     if !matches!(base.scheme(), "http" | "https") {
         eprintln!("Error: Only HTTP and HTTPS are supported.");
